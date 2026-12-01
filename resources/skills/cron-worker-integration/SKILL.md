@@ -38,7 +38,7 @@ Read [migration-map.md](references/migration-map.md) before implementation.
 
 ## Implement application-owned composition
 
-1. Require a released `^0.3@alpha` version and confirm it with `composer show`.
+1. Require a released `^0.3` version and confirm it with `composer show`.
 2. Add an application-owned worker; do not copy package internals.
 3. Build a fresh PSR-11 container inside the factory invoked after fork. Do not
    capture master-opened database, Redis, socket, or framework resources.

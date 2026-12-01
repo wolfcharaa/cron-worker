@@ -34,7 +34,7 @@ in the Cron master environment and pass one explicit source through the optional
 bridge:
 
 ```bash
-composer require romanfedorskij/class-discovery:^1.0@alpha
+composer require romanfedorskij/class-discovery:^1.0
 ```
 
 ```php

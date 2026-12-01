@@ -16,10 +16,10 @@ Kubernetes one-shot jobs.
 ## Установка
 
 ```bash
-composer require romanfedorskij/cron:0.3.0-alpha.1
+composer require romanfedorskij/cron:^0.3
 ```
 
-Опциональный `ClassDiscoveryCronConfigLoader` в готовящейся ветке 0.3 принимает
+Опциональный `ClassDiscoveryCronConfigLoader` в ветке 0.3 принимает
 один explicit source `romanfedorskij/class-discovery` для приложений с общей
 границей discovery. Он выполняется один раз при загрузке конфигурации Cron
 master и не запускается в HTTP-запросах или дочернем task process. Подробнее —
@@ -32,7 +32,7 @@ master и не запускается в HTTP-запросах или дочер
 ```bash
 mkdir cron-heartbeat && cd cron-heartbeat
 composer init --name=app/cron-heartbeat --license=proprietary --no-interaction
-composer require romanfedorskij/cron:0.3.0-alpha.1
+composer require romanfedorskij/cron:^0.3
 mkdir -p bin
 cp vendor/romanfedorskij/cron/examples/consumer/bin/heartbeat.php bin/
 php bin/heartbeat.php

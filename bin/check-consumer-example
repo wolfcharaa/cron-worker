@@ -39,7 +39,7 @@ cp "$repository/examples/consumer/bin/heartbeat.php" "$temporary/bin/heartbeat.p
 cp "$repository/examples/consumer/bin/integrations.php" "$temporary/bin/integrations.php"
 
 cd "$temporary"
-"$cron_composer_bin" config --json repositories.cron "{\"type\":\"path\",\"url\":\"$package_directory\",\"options\":{\"symlink\":false,\"versions\":{\"romanfedorskij/cron\":\"0.3.0-alpha.1\"}}}"
+"$cron_composer_bin" config --json repositories.cron "{\"type\":\"path\",\"url\":\"$package_directory\",\"options\":{\"symlink\":false,\"versions\":{\"romanfedorskij/cron\":\"0.3.0\"}}}"
 "$cron_composer_bin" install --no-dev --no-interaction --prefer-dist --no-progress
 
 installed="$temporary/vendor/romanfedorskij/cron"

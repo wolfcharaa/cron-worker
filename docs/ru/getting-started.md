@@ -10,7 +10,7 @@
 ```bash
 mkdir cron-heartbeat && cd cron-heartbeat
 composer init --name=app/cron-heartbeat --license=proprietary --no-interaction
-composer require romanfedorskij/cron:0.3.0-alpha.1
+composer require romanfedorskij/cron:^0.3
 mkdir -p bin
 cp vendor/romanfedorskij/cron/examples/consumer/bin/heartbeat.php bin/
 php bin/heartbeat.php

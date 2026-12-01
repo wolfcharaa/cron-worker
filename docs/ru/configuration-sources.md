@@ -33,7 +33,7 @@ Class-string одновременно является PSR-11 service id.
 bridge:
 
 ```bash
-composer require romanfedorskij/class-discovery:^1.0@alpha
+composer require romanfedorskij/class-discovery:^1.0
 ```
 
 ```php
