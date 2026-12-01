@@ -6,6 +6,7 @@ Choose ownership by task family. Do not create two active owners for one task.
 | --- | --- | --- |
 | Manual PHP | A small bootstrap owns callables or dynamic registration | `Scheduler::task()` / `serviceTask()` |
 | Built-in attributes | Schedule metadata belongs beside a service or Symfony Command | `CronTask` / `SymfonyTask` plus explicit class provider |
+| Class Discovery bridge | The host already owns one explicit shared discovery source | `ClassDiscoveryCronConfigLoader` at master startup |
 | YAML exec | Operations owns reviewed shell jobs and per-profile values | versioned `YamlConfigLoader` catalog |
 | Custom loader | Application data must map to supported concrete task configs | `CronConfigLoaderInterface` returning immutable `CronProfileMap` |
 | Mixed | Ownership genuinely differs by family | explicit `CompositeCronConfigLoader` |
@@ -14,6 +15,9 @@ Choose ownership by task family. Do not create two active owners for one task.
 Do not encode PHP services in YAML or shell fragments in attributes. Prefer
 `ClassListProvider` for a small set and `Psr4DirectoryClassProvider` for explicit
 roots. A custom class source may implement `ClassProviderInterface`.
+When Class Discovery is already a host dependency, prefer the packaged bridge
+over an application-local listener. It does not provide a Cron artifact or run
+inside HTTP/child execution.
 
 Resolve only missing facts: authoritative paths or command output; system versus
 user crontab; legacy renderer output; profiles and worker timezone; command/

@@ -16,8 +16,14 @@ extensions.
 ## Install
 
 ```bash
-composer require romanfedorskij/cron:^0.2
+composer require romanfedorskij/cron:0.3.0-alpha.1
 ```
+
+The optional `ClassDiscoveryCronConfigLoader` in the upcoming 0.3 line accepts
+one explicit `romanfedorskij/class-discovery` source for applications which
+already share that discovery boundary. It runs once while the Cron master loads
+configuration; it does not run in HTTP requests or child task execution. See
+[configuration sources](docs/en/configuration-sources.md#class-discovery-bridge).
 
 ## First observable run
 
@@ -26,7 +32,7 @@ Create a clean project and copy the packaged example:
 ```bash
 mkdir cron-heartbeat && cd cron-heartbeat
 composer init --name=app/cron-heartbeat --license=proprietary --no-interaction
-composer require romanfedorskij/cron:^0.2
+composer require romanfedorskij/cron:0.3.0-alpha.1
 mkdir -p bin
 cp vendor/romanfedorskij/cron/examples/consumer/bin/heartbeat.php bin/
 php bin/heartbeat.php

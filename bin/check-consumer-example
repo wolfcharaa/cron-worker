@@ -39,7 +39,7 @@ cp "$repository/examples/consumer/bin/heartbeat.php" "$temporary/bin/heartbeat.p
 cp "$repository/examples/consumer/bin/integrations.php" "$temporary/bin/integrations.php"
 
 cd "$temporary"
-"$cron_composer_bin" config --json repositories.cron "{\"type\":\"path\",\"url\":\"$package_directory\",\"options\":{\"symlink\":false,\"versions\":{\"romanfedorskij/cron\":\"0.2.999\"}}}"
+"$cron_composer_bin" config --json repositories.cron "{\"type\":\"path\",\"url\":\"$package_directory\",\"options\":{\"symlink\":false,\"versions\":{\"romanfedorskij/cron\":\"0.3.0-alpha.1\"}}}"
 "$cron_composer_bin" install --no-dev --no-interaction --prefer-dist --no-progress
 
 installed="$temporary/vendor/romanfedorskij/cron"
@@ -67,6 +67,7 @@ for dev_package in \
     llm/skills \
     phpstan/phpstan \
     rector/rector \
+    romanfedorskij/class-discovery \
     testo/testo; do
     if "$cron_composer_bin" show --locked "$dev_package" >/dev/null 2>&1; then
         echo "Clean consumer installed package dev dependency: $dev_package" >&2

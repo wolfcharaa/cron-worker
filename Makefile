@@ -86,7 +86,7 @@ test-php-version: var ## Test one PHP/dependency combination in an isolated cont
 	mkdir -p $(COMPOSER_CACHE_DIR) $(MATRIX_VENDOR_DIR)
 	$(DOCKER_COMPOSE) run --rm \
 		--env COMPOSER_VENDOR_DIR=$(MATRIX_VENDOR_DIR) \
-		php composer update --no-interaction --prefer-dist --no-progress $(MATRIX_DEPENDENCY_FLAGS)
+		php composer update --no-plugins --no-interaction --prefer-dist --no-progress $(MATRIX_DEPENDENCY_FLAGS)
 	$(DOCKER_COMPOSE) run --rm \
 		--env COMPOSER_VENDOR_DIR=$(MATRIX_VENDOR_DIR) \
 		php php $(MATRIX_VENDOR_DIR)/bin/testo --no-coverage $(ARGS)
@@ -109,7 +109,7 @@ infect: var vendor up ## Run mutation testing
 .PHONY: infect
 
 deps-analyze: vendor ## Check for unused/missing dependencies
-	$(RUN) composer-dependency-analyser $(ARGS)
+	$(RUN) composer-dependency-analyser --config=dev/composer-dependency-analyser.php $(ARGS)
 .PHONY: deps-analyze
 
 composer-validate: ## Validate composer.json

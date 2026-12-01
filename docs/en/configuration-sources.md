@@ -27,6 +27,40 @@ $scheduler->serviceTask('cleanup', Cleanup::class, arguments: ['expired'])
 [attribute-service.php](../../examples/attribute-service.php). The class-string
 is also its PSR-11 service id.
 
+## Class Discovery bridge
+
+When the application already uses `romanfedorskij/class-discovery`, install it
+in the Cron master environment and pass one explicit source through the optional
+bridge:
+
+```bash
+composer require romanfedorskij/class-discovery:^1.0@alpha
+```
+
+```php
+use Wolfcharaa\ClassDiscovery\ExplicitRootSource;
+use Wolfcharaa\Cron\Bridge\ClassDiscovery\ClassDiscoveryCronConfigLoader;
+
+$loader = new ClassDiscoveryCronConfigLoader(new ExplicitRootSource([
+    __DIR__ . '/src/Command',
+    __DIR__ . '/src/Feature',
+]));
+
+$profiles = $loader->load();
+```
+
+The bridge selects repeatable `CronTask` and `SymfonyTask` class attributes,
+keeps declaration order, rejects attributed non-instantiable classes, and
+returns the same immutable `CronProfileMap` as `AttributeCronConfigLoader`.
+Class Discovery failures are exposed as `InvalidCronConfiguration`; the
+original `DiscoveryFailed` remains available through `getPrevious()`.
+
+The loader performs discovery once when the Cron master starts. It owns no
+artifact format or refresh policy and never participates in HTTP bootstrap or
+child task execution. Keep `ClassListProvider` when a small explicit list is
+cheaper and clearer. Add a compiled Cron artifact only after measuring a real
+master-startup bottleneck; it is not required for steady-state scheduling.
+
 ## YAML exec
 
 `YamlConfigLoader` loads only a versioned shell catalog; YAML does not encode

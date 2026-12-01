@@ -1,6 +1,6 @@
 ---
 name: cron-worker-integration
-description: Integrate romanfedorskij/cron 0.2 into a real application or migrate an existing cron, framework scheduler, YAML catalog, systemd timer, or legacy renderer. Use for application-owned worker composition, schedule inventory, source selection, child-local PSR-11 wiring, preflight, safe cutover, and rollback. Do not use for developing the cron package itself.
+description: Integrate romanfedorskij/cron 0.3 into a real application or migrate an existing cron, framework scheduler, YAML catalog, systemd timer, or legacy renderer. Use for application-owned worker composition, schedule inventory, source selection, optional Class Discovery composition, child-local PSR-11 wiring, preflight, safe cutover, and rollback. Do not use for developing the cron package itself.
 ---
 
 # Cron Worker Integration
@@ -38,12 +38,15 @@ Read [migration-map.md](references/migration-map.md) before implementation.
 
 ## Implement application-owned composition
 
-1. Require a released `^0.2` version and confirm it with `composer show`.
+1. Require a released `^0.3@alpha` version and confirm it with `composer show`.
 2. Add an application-owned worker; do not copy package internals.
 3. Build a fresh PSR-11 container inside the factory invoked after fork. Do not
    capture master-opened database, Redis, socket, or framework resources.
 4. Use only selected public sources. Use `CompositeCronConfigLoader` only when
    multiple owners are deliberate and task names are disjoint.
+   If the host already owns one explicit `romanfedorskij/class-discovery`
+   source, `ClassDiscoveryCronConfigLoader` may replace an application-local
+   listener. It runs once at master configuration load and owns no artifact.
 5. Select one profile with root `SchedulerOptions`; keep stage and production
    declarations separate.
 6. Preserve schedule, timezone, environment, cwd, shell, effective-user check,

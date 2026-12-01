@@ -1,4 +1,4 @@
-# Public API 0.2
+# Public API 0.3
 
 The supported PHP API is limited to this allowlist. Everything under `Internal`
 and builder assembly hooks marked `@internal` is outside the consumer contract.
@@ -9,6 +9,7 @@ and builder assembly hooks marked `@internal` is outside the consumer contract.
 | Attributes | `Attribute\CronTask`, `Attribute\SymfonyTask` |
 | Configuration | `Profile`, `ChainConfig`, `SymfonyInput`, `ServiceTaskConfig`, `SymfonyCommandTaskConfig`, `ExecTaskConfig`, `CronProfileMap`, `CronTaskDefinition` |
 | Loaders | `CronConfigLoaderInterface`, `AttributeCronConfigLoader`, `CompositeCronConfigLoader`, `YamlConfigLoader` |
+| Optional bridges | `Bridge\ClassDiscovery\ClassDiscoveryCronConfigLoader` |
 | Discovery | `ClassProviderInterface`, `ClassListProvider`, `Psr4DirectoryClassProvider` |
 | Scheduling | `CronExpression`, `EveryMinutes`, `EveryHours`, `EveryDays`, `EveryMonths` |
 | Fluent task API | `OverlapPolicy`, `ScheduledTaskBuilder`, `ChainTaskBuilder` |
@@ -25,3 +26,7 @@ schedule/profile/overlap/`then`/`thenService` fluent calls; their constructors,
 `overlapPolicy`) but never construct handlers. Public exceptions separate
 preflight/configuration failure from fatal master runtime failure; a child
 exception crosses the process boundary only as exit/log data.
+
+`InvalidCronConfiguration::at()` accepts an optional `previous` throwable.
+Presentation may use the safe configuration message; protected operational
+detail remains in the exception chain.

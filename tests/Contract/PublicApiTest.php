@@ -8,6 +8,7 @@ use Testo\Assert;
 use Testo\Test;
 use Wolfcharaa\Cron\Attribute\CronTask;
 use Wolfcharaa\Cron\Attribute\SymfonyTask;
+use Wolfcharaa\Cron\Bridge\ClassDiscovery\ClassDiscoveryCronConfigLoader;
 use Wolfcharaa\Cron\Configuration\ChainConfig;
 use Wolfcharaa\Cron\Configuration\CronProfileMap;
 use Wolfcharaa\Cron\Configuration\CronTaskDefinition;
@@ -47,6 +48,7 @@ final class PublicApiTest
         TaskExecutionContext::class,
         CronTask::class,
         SymfonyTask::class,
+        ClassDiscoveryCronConfigLoader::class,
         Profile::class,
         ChainConfig::class,
         SymfonyInput::class,
